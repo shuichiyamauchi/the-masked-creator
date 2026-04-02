@@ -1,0 +1,284 @@
+@import "tailwindcss";
+
+:root {
+  /* === テーマCSS変数: ネオンパープル + ゴールド === */
+  --primary-h: 275;
+  --primary-s: 85%;
+  --primary-l: 60%;
+  --secondary-h: 260;
+  --secondary-s: 75%;
+  --secondary-l: 50%;
+  --accent-h: 45;
+  --accent-s: 95%;
+  --accent-l: 55%;
+
+  --color-primary: hsl(var(--primary-h), var(--primary-s), var(--primary-l));
+  --color-secondary: hsl(var(--secondary-h), var(--secondary-s), var(--secondary-l));
+  --color-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+
+  /* === Obsidian Black ダークモード === */
+  --bg-base: #050508;
+  --bg-surface: #0a0a12;
+  --bg-card: #12121e;
+  --bg-card-hover: #1a1a2e;
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-highlight: rgba(255, 255, 255, 0.12);
+  --accent-border: rgba(218, 165, 32, 0.2);
+  --accent-bg: rgba(218, 165, 32, 0.08);
+  --text-primary: #f0f0ff;
+  --text-secondary: #8b8b9e;
+  --text-tertiary: #4a4a5e;
+
+  --glow-primary: 0 0 20px hsla(var(--primary-h), var(--primary-s), var(--primary-l), 0.3);
+  --glow-accent: 0 0 20px hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.3);
+}
+
+@theme inline {
+  --color-background: var(--bg-base);
+  --color-foreground: var(--text-primary);
+  --font-sans: 'Inter', var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  transition: background-color 1.2s ease, border-color 1.2s ease, color 0.8s ease;
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+/* === スクロールバー === */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(160, 100, 255, 0.15);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(160, 100, 255, 0.3);
+}
+
+/* === パーティクル背景 === */
+.particles-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  background: var(--color-primary);
+  animation: particle-float linear infinite;
+}
+
+@keyframes particle-float {
+  0% {
+    opacity: 0;
+    transform: translateY(100vh) scale(0);
+  }
+  10% {
+    opacity: 0.5;
+  }
+  90% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10vh) scale(1);
+  }
+}
+
+/* === グロー効果 === */
+.glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: var(--glow-primary);
+  }
+  50% {
+    box-shadow: 0 0 40px hsla(var(--primary-h), var(--primary-s), var(--primary-l), 0.5);
+  }
+}
+
+/* === KPIカード光彩 === */
+.kpi-card-glow {
+  position: relative;
+}
+.kpi-card-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    hsla(var(--primary-h), var(--primary-s), var(--primary-l), 0.15),
+    transparent 50%,
+    hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.08)
+  );
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.kpi-card-glow:hover::before {
+  opacity: 1;
+}
+
+/* === 転生回数カード === */
+.rebirth-card {
+  background: linear-gradient(
+    135deg,
+    rgba(218, 165, 32, 0.05),
+    rgba(160, 100, 255, 0.05)
+  );
+}
+
+/* === タイムラインイベントカード === */
+.event-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 12px 14px;
+  transition: all 0.3s ease;
+}
+@media (min-width: 768px) {
+  .event-card {
+    padding: 16px 20px;
+  }
+}
+.event-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-highlight);
+}
+.event-card.important {
+  border-left: 3px solid var(--color-accent);
+}
+.event-card.mega {
+  border: 1px solid transparent;
+  background-image: linear-gradient(var(--bg-card), var(--bg-card)),
+    linear-gradient(135deg, var(--color-primary), var(--color-accent), var(--color-secondary));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+.event-card.negative {
+  border-left: 3px solid #f87171;
+  background: rgba(239, 68, 68, 0.04);
+}
+.event-card.negative:hover {
+  background: rgba(239, 68, 68, 0.07);
+}
+
+/* === Glassmorphism カード === */
+.glassmorphism-card {
+  background: rgba(10, 10, 18, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(160, 100, 255, 0.2);
+  box-shadow: 0 0 40px rgba(160, 100, 255, 0.1), 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* === プログレスバー === */
+.decision-progress {
+  transition: width 0.1s linear;
+}
+
+/* === グラデーションテキスト === */
+.gradient-text {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-accent)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* === オーバーレイ背景 === */
+.decision-overlay {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(5, 5, 8, 0.7) 0%,
+    rgba(5, 5, 8, 0.88) 100%
+  );
+  backdrop-filter: blur(8px);
+}
+
+/* === トーストグロー === */
+.toast-glow {
+  box-shadow:
+    0 0 20px hsla(var(--primary-h), var(--primary-s), var(--primary-l), 0.15),
+    0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* === ネイティブ広告カード === */
+.event-card.sponsored {
+  border-left: 2px solid rgba(34, 211, 238, 0.3);
+  background: rgba(34, 211, 238, 0.03);
+}
+.event-card.sponsored:hover {
+  background: rgba(34, 211, 238, 0.06);
+  border-color: rgba(34, 211, 238, 0.4);
+}
+
+/* === PRバッジ === */
+.pr-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  padding: 2px 5px;
+  border: 1px solid rgba(100, 116, 139, 0.4);
+  border-radius: 3px;
+  color: rgba(148, 163, 184, 0.7);
+  background: rgba(100, 116, 139, 0.08);
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* === 広告リンク === */
+.ad-link {
+  color: #22d3ee;
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(34, 211, 238, 0.4);
+  transition: color 0.2s ease, border-color 0.2s ease;
+  font-weight: 600;
+}
+.ad-link:hover {
+  color: #67e8f9;
+  border-bottom-color: rgba(103, 232, 249, 0.6);
+}
+
+/* === 背景グラデーション装飾 === */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 20% 20%,
+    hsla(275, 85%, 30%, 0.08) 0%,
+    transparent 50%
+  ),
+  radial-gradient(
+    ellipse at 80% 80%,
+    hsla(45, 95%, 40%, 0.04) 0%,
+    transparent 50%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
